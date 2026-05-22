@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カスタム自由自在ルーレット</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- 紙吹雪のライブラリ -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* 他のページと完全に統一した爽やかな黄緑ベース＋白いドット柄 */
+        body {
+            background-color: #baf4b3fe; 
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 24px 24px;
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 項目が増えてもスイスイ縦スクロールできるように余白をしっかり確保 */
+            padding: 60px 20px; 
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #ff0000;
+            margin-bottom: 3%;
+            font-size: 32px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px #ffffff;
+            text-align: center;
+        }
+
+        /* メインカード：くっきり太枠と黒い影のPOPデザイン */
+        .roulette-container {
+            background-color: white;
+            padding: 35px;
+            border: 4px solid #000000; 
+            border-radius: 28px;
+            box-shadow: 8px 8px 0px #000000; 
+            text-align: center;
+            width: 340px; 
+            position: relative;
+            transition: transform 0.1s;
+            box-sizing: border-box;
+        }
+
+        /* 当たったときのアニメーション */
+        .bounce-animation {
+            animation: luckyBounce 0.5s ease-out;
+        }
+
+        @keyframes luckyBounce {
+            0% { transform: scale(1) translate(0, 0); }
+            30% { transform: scale(1.05) translate(-4px, -4px); }
+            50% { transform: scale(0.98) translate(2px, 2px); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+
+        /* ディスプレイエリア：文字が引き立つように太枠のプレーンなエリアに */
+        .display-area {
+            width: 280px;
+            height: 180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc; 
+            border: 3px solid #000000;
+            border-radius: 20px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* 画面中央に大きく表示されるテキスト */
+        .text-area {
+            font-size: 36px;
+            font-weight: 900;
+            color: #ef4444; /* パキッとした赤 */
+            text-shadow: 2px 2px 0px #ffffff; 
+            word-break: break-all; /* 長い文字が入っても枠内で改行するお守り */
+            line-height: 1.2;
+        }
+
+        /* 入力フォームのエリア */
+        .input-area {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .input-area label {
+            font-weight: 900;
+            font-size: 14px;
+            color: #000000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* 追加用のテキストボックス */
+        .custom-input {
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #000000;
+            border-radius: 12px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .custom-input:focus {
+            background-color: #f0fdf4; /* 入力中、うっすら緑に光る */
+        }
+
+        /* 項目追加ボタン（小さめのPOPデザイン） */
+        .add-btn {
+            background-color: #fde047; /* 鮮やかな黄 */
+            color: #000000;
+            font-size: 14px;
+            font-weight: 900;
+            padding: 8px 16px;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px #000000;
+            transition: all 0.1s;
+        }
+        .add-btn:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        /* 現在登録されている項目のリスト表示 */
+        .items-list-container {
+            margin-top: 15px;
+            max-height: 120px;
+            overflow-y: auto; /* 項目が多すぎるときはココがスクロールする */
+            border: 2px dashed #000000;
+            border-radius: 12px;
+            padding: 8px;
+            background-color: #f8fafc;
+        }
+
+        .item-tag {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e2e8f0;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 3px;
+        }
+
+        /* 項目を消すときの【×】ボタン */
+        .delete-item-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-weight: 900;
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 14px;
+            padding: 0;
+        }
+
+        /* メインのまわす・ストップボタン */
+        .btn-container {
+            margin-top: 25px;
+        }
+
+        .btn {
+            font-size: 20px;
+            padding: 14px 0;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            width: 80%; 
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        #startBtn {
+            background-color: #3b82f6; /* 青 */
+            color: white;
+        }
+
+        #stopBtn {
+            background-color: #475569; /* グレー */
+            color: white;
+            display: none;
+        }
+
+        /* 🏠 ホームへもどるボタン（完全統一） */
+        .pop-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            margin-top: 30px;
+        }
+
+        .pop-home-btn:hover {
+            background-color: #fde047;
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📝 カスタムルーレット</h1>
+
+    <div class="roulette-container" id="card">
+        
+        <!-- 文字がダイナミックに動くエリア -->
+        <div class="display-area">
+            <div class="text-area" id="rouletteText">何を決める？</div>
+        </div>
+
+        <!-- 自分で入力して追加するシステム -->
+        <div class="input-area">
+            <label for="itemInput">追加する項目：</label>
+            <input type="text" id="itemInput" class="custom-input" placeholder="例：徒歩" maxlength="20">
+            <button id="addBtn" class="add-btn">＋ 追加する</button>
+
+            <label style="margin-top: 15px;">いまのルーレット中身：</label>
+            <div id="itemsList" class="items-list-container">
+                <!-- ここにJavaScriptで追加された項目が並びます -->
+            </div>
+        </div>
+
+        <!-- ボタンエリア -->
+        <div class="btn-container">
+            <button id="startBtn" class="btn">まわす</button>
+            <button id="stopBtn" class="btn">ストップ！</button>
+        </div>
+    </div>
+
+    <!-- 🏠 ホームに戻るボタン -->
+    <a href="tabihome.html" class="pop-home-btn">🏠 ホームへもどる</a>
+
+    <script>
+        const rouletteText = document.getElementById('rouletteText');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const card = document.getElementById('card');
+        const itemInput = document.getElementById('itemInput');
+        const addBtn = document.getElementById('addBtn');
+        const itemsList = document.getElementById('itemsList');
+
+        // 最初から入っているお試しの選択肢
+        let items = ['電車', '車', '自転車'];
+        
+        let currentIndex = 0;
+        let speed = 40;
+        let isStopping = false;
+
+        // 画面に登録されている項目タグを描く関数
+        function renderItems() {
+            itemsList.innerHTML = '';
+            items.forEach((item, index) => {
+                const tag = document.createElement('span');
+                tag.className = 'item-tag';
+                tag.textContent = item;
+
+                // 削除用の【×】ボタン
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-item-btn';
+                delBtn.textContent = '×';
+                delBtn.addEventListener('click', () => {
+                    // ルーレット回転中でなければ削除OK
+                    if (startBtn.style.display !== 'none') {
+                        items.splice(index, 1);
+                        renderItems();
+                    }
+                });
+
+                tag.appendChild(delBtn);
+                itemsList.appendChild(tag);
+            });
+        }
+
+        // 「追加する」ボタンを押したとき
+        addBtn.addEventListener('click', () => {
+            const text = itemInput.value.trim();
+            if (text === '') return;
+            
+            items.push(text);
+            itemInput.value = ''; // 入力欄を空にする
+            renderItems();
+        });
+
+        // エンターキーでも追加できるようにするおまけ機能
+        itemInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addBtn.click();
+            }
+        });
+
+        function runRoulette() {
+            currentIndex = (currentIndex + 1) % items.length;
+            
+            // 画面のテキストをシャッフル中のものに書き換え
+            rouletteText.textContent = items[currentIndex];
+
+            if (isStopping) {
+                speed = speed + 50; 
+            }
+
+            if (speed > 500) {
+                startBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+                
+                card.classList.add('bounce-animation');
+                
+                // 当たったら紙吹雪！
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+
+                return;
+            }
+
+            setTimeout(runRoulette, speed);
+        }
+
+        startBtn.addEventListener('click', () => {
+            // 項目がゼロ、または1つだけならエラーを出して回さない
+            if (items.length < 2) {
+                alert('項目を2つ以上入力してください！');
+                return;
+            }
+
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            card.classList.remove('bounce-animation');
+
+            speed = 40;
+            isStopping = false;
+            runRoulette();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            isStopping = true;
+        });
+
+        // 最初にアプリを立ち上げたとき、初期項目を表示しておく
+        renderItems();
+    </script>
+</body>
+</html>

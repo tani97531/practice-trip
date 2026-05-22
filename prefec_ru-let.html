@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本全国 都道府県ルーレット（地図内蔵版）</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- 紙吹雪のライブラリ -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* 先ほどと同じ爽やかな黄緑ベース＋白いドット柄 */
+        body {
+            background-color: #baf4b3fe; 
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 24px 24px;
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* ぎゅうぎゅうを解消：上下中央寄せを無くし、スクロール可能なゆとりを持たせる */
+            padding: 60px 20px; 
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #000000;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px #ffffff; /* タイトルを見やすく */
+        }
+
+        /* ルーレットのメインカード：太い黒枠と黒い影でPOPに */
+        .roulette-container {
+            background-color: white;
+            padding: 35px;
+            border: 4px solid #000000; /* くっきり太枠 */
+            border-radius: 28px;
+            box-shadow: 8px 8px 0px #000000; /* POPな黒い影 */
+            text-align: center;
+            width: 340px; 
+            position: relative;
+            transition: transform 0.1s;
+        }
+
+        /* 当たったときのアニメーション（POP用に調整） */
+        .bounce-animation {
+            animation: luckyBounce 0.5s ease-out;
+        }
+
+        @keyframes luckyBounce {
+            0% { transform: scale(1) translate(0, 0); }
+            30% { transform: scale(1.05) translate(-4px, -4px); }
+            50% { transform: scale(0.98) translate(2px, 2px); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+
+        /* 日本地図を包むエリア：ここも細めの黒枠をつけてイラスト調に */
+        .map-area {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc; 
+            border: 3px solid #000000;
+            border-radius: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* SVG日本地図の基本スタイル */
+        .japan-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* すべての都道府県（path）の初期状態 */
+        .japan-map path {
+            fill: #cbd5e1; /* 普段の県の色（落ち着いたグレー） */
+            stroke: #000000; /* 県境の線を黒にしてPOP感を強調 */
+            stroke-width: 1.5;
+            transition: fill 0.1s ease;
+        }
+
+        /* 回転中に「いま通過している県」の色 */
+        .japan-map path.active {
+            fill: #fde047; /* 目立つポップな黄色に変更！ */
+        }
+
+        /* ストップして「見事選ばれた県」の色 */
+        .japan-map path.winner {
+            fill: #ef4444; /* 情熱の赤！ */
+        }
+
+        /* 都道府県名が表示されるテキストエリア */
+        .text-area {
+            font-size: 38px;
+            font-weight: 900;
+            color: #ef4444; /* パキッとした赤 */
+            text-shadow: 2px 2px 0px #000000; /* 文字に黒いカゲ */
+            margin: 25px 0 20px 0;
+            min-height: 54px;
+            letter-spacing: 1px;
+        }
+
+        /* ボタンの共通POPスタイル */
+        .btn {
+            font-size: 20px;
+            padding: 14px 0;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            width: 80%; 
+        }
+
+        /* 押したときにグッと沈む演出 */
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        #startBtn {
+            background-color: #3b82f6; /* 鮮やかな青 */
+            color: white;
+        }
+
+        #stopBtn {
+            background-color: #475569;
+            color: white;
+            display: none;
+        }
+
+        /* 🏠 ホームへもどるボタンのデザイン（完全統一） */
+        .pop-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            margin-top: 30px; /* カードの下にしっかり余白をあける */
+        }
+
+        .pop-home-btn:hover {
+            background-color: #fde047; /* ホバーでピカッと黄色に */
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🗾 47都道府県ルーレット</h1>
+
+    <div class="roulette-container" id="card">
+        
+        <div class="map-area">
+            <svg class="japan-map" viewBox="0 0 500 450" xmlns="http://www.w3.org/2000/svg">
+                <!-- 北海道・東北 -->
+                <path id="hokkaido" d="M380,20 L460,20 L460,80 L380,80 Z" />
+                <path id="aomori" d="M390,100 L430,100 L430,120 L390,120 Z" />
+                <path id="iwate" d="M410,125 L430,125 L430,155 L410,155 Z" />
+                <path id="akita" d="M390,125 L405,125 L405,155 L390,155 Z" />
+                <path id="yamagata" d="M390,160 L405,160 L405,185 L390,185 Z" />
+                <path id="miyagi" d="M410,160 L430,160 L430,185 L410,185 Z" />
+                <path id="fukushima" d="M395,190 L430,190 L430,215 L395,215 Z" />
+                <!-- 関東 -->
+                <path id="ibaraki" d="M415,220 L430,220 L430,245 L415,245 Z" />
+                <path id="tochigi" d="M400,220 L412,220 L412,240 L400,240 Z" />
+                <path id="gunma" d="M385,220 L397,220 L397,235 L385,235 Z" />
+                <path id="saitama" d="M385,240 L412,240 L412,252 L385,252 Z" />
+                <path id="chiba" d="M415,250 L430,250 L425,285 L412,285 Z" />
+                <path id="tokyo" d="M385,255 L410,255 L410,265 L385,265 Z" />
+                <path id="kanagawa" d="M385,268 L410,268 L410,280 L385,280 Z" />
+                <!-- 中部 -->
+                <path id="niigata" d="M365,180 L390,180 L390,215 L375,215 Z" />
+                <path id="toyama" d="M350,200 L362,200 L362,220 L350,220 Z" />
+                <path id="ishikawa" d="M340,185 L348,185 L355,220 L340,220 Z" />
+                <path id="fukui" d="M330,220 L345,220 L345,240 L330,240 Z" />
+                <path id="yamanashi" d="M370,240 L382,240 L382,260 L370,260 Z" />
+                <path id="nagano" d="M365,220 L382,220 L370,265 L355,245 Z" />
+                <path id="gifu" d="M348,225 L358,225 L352,260 L340,250 Z" />
+                <path id="shizuoka" d="M360,265 L382,265 L380,285 L355,285 Z" />
+                <path id="aichi" d="M342,262 L356,262 L352,285 L338,280 Z" />
+                <!-- 近畿 -->
+                <path id="mie" d="M328,260 L336,260 L334,300 L322,300 Z" />
+                <path id="shiga" d="M322,245 L332,245 L326,265 L318,265 Z" />
+                <path id="kyoto" d="M305,240 L320,240 L316,265 L305,265 Z" />
+                <path id="osaka" d="M305,268 L316,268 L316,285 L305,285 Z" />
+                <path id="hyogo" d="M285,240 L302,240 L302,280 L285,280 Z" />
+                <path id="nara" d="M312,288 L320,288 L320,310 L312,310 Z" />
+                <path id="wakayama" d="M298,290 L310,290 L310,320 L295,320 Z" />
+                <!-- 中国・四国 -->
+                <path id="tottori" d="M255,245 L282,245 L282,260 L255,260 Z" />
+                <path id="shimane" d="M220,250 L252,250 L252,265 L220,265 Z" />
+                <path id="okayama" d="M258,262 L282,262 L282,280 L258,280 Z" />
+                <path id="hiroshima" d="M225,268 L255,268 L255,285 L225,285 Z" />
+                <path id="yamaguchi" d="M195,265 L222,265 L222,285 L195,285 Z" />
+                <path id="tokushima" d="M255,305 L280,305 L275,320 L255,320 Z" />
+                <path id="kagawa" d="M255,292 L278,292 L278,302 L255,302 Z" />
+                <path id="ehime" d="M220,295 L252,295 L245,315 L220,315 Z" />
+                <path id="kochi" d="M222,318 L270,318 L265,335 L225,335 Z" />
+                <!-- 九州・沖縄 -->
+                <path id="fukuoka" d="M175,290 L195,290 L195,310 L170,310 Z" />
+                <path id="saga" d="M155,298 L172,298 L168,312 L155,312 Z" />
+                <path id="nagasaki" d="M140,298 L152,298 L152,325 L140,325 Z" />
+                <path id="kumamoto" d="M155,315 L175,315 L170,345 L155,345 Z" />
+                <path id="oita" d="M178,312 L198,312 L192,332 L178,332 Z" />
+                <path id="miyazaki" d="M172,335 L190,335 L185,370 L170,370 Z" />
+                <path id="kagoshima" d="M150,348 L168,348 L165,380 L145,380 Z" />
+                <path id="okinawa" d="M140,400 L180,400 L180,415 L140,415 Z" />
+            </svg>
+        </div>
+
+        <!-- 選ばれた県の名前が出る場所 -->
+        <div class="text-area" id="rouletteText">どこになるかな？</div>
+
+        <button id="startBtn" class="btn">まわす</button>
+        <button id="stopBtn" class="btn">ストップ！</button>
+    </div>
+
+    <!-- 🏠 ホームに戻るボタン（カードの下に配置） -->
+    <a href="tabihome.html" class="pop-home-btn">🏠 ホームへもどる</a>
+
+    <script>
+        const rouletteText = document.getElementById('rouletteText');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const card = document.getElementById('card');
+
+        const items = [
+            { name: '北海道', mapId: 'hokkaido' }, { name: '青森県', mapId: 'aomori' },
+            { name: '岩手県', mapId: 'iwate' }, { name: '宮城県', mapId: 'miyagi' },
+            { name: '秋田県', mapId: 'akita' }, { name: '山形県', mapId: 'yamagata' },
+            { name: '福島県', mapId: 'fukushima' }, { name: '茨城県', mapId: 'ibaraki' },
+            { name: '栃木県', mapId: 'tochigi' }, { name: '群馬県', mapId: 'gunma' },
+            { name: '埼玉県', mapId: 'saitama' }, { name: '千葉県', mapId: 'chiba' },
+            { name: '東京都', mapId: 'tokyo' }, { name: '神奈川県', mapId: 'kanagawa' },
+            { name: '新潟県', mapId: 'niigata' }, { name: '富山県', mapId: 'toyama' },
+            { name: '石川県', mapId: 'ishikawa' }, { name: '福井県', mapId: 'fukui' },
+            { name: '山梨県', mapId: 'yamanashi' }, { name: '長野県', mapId: 'nagano' },
+            { name: '岐阜県', mapId: 'gifu' }, { name: '静岡県', mapId: 'shizuoka' },
+            { name: '愛知県', mapId: 'aichi' }, { name: '三重県', mapId: 'mie' },
+            { name: '滋賀県', mapId: 'shiga' }, { name: '京都府', mapId: 'kyoto' },
+            { name: '大阪府', mapId: 'osaka' }, { name: '兵庫県', mapId: 'hyogo' },
+            { name: '奈良県', mapId: 'nara' }, { name: '和歌山県', mapId: 'wakayama' },
+            { name: '鳥取県', mapId: 'tottori' }, { name: '島根県', mapId: 'shimane' },
+            { name: '岡山県', mapId: 'okayama' }, { name: '広島県', mapId: 'hiroshima' },
+            { name: '山口県', mapId: 'yamaguchi' }, { name: '徳島県', mapId: 'tokushima' },
+            { name: '香川県', mapId: 'kagawa' }, { name: '愛媛県', mapId: 'ehime' },
+            { name: '高知県', mapId: 'kochi' }, { name: '福岡県', mapId: 'fukuoka' },
+            { name: '佐賀県', mapId: 'saga' }, { name: '長崎県', mapId: 'nagasaki' },
+            { name: '熊本県', mapId: 'kumamoto' }, { name: '大分県', mapId: 'oita' },
+            { name: '宮崎県', mapId: 'miyazaki' }, { name: '鹿児島県', mapId: 'kagoshima' },
+            { name: '沖縄県', mapId: 'okinawa' }
+        ];
+        
+        let currentIndex = 0;
+        let speed = 40;
+        let isStopping = false;
+
+        function clearMapClasses() {
+            items.forEach(item => {
+                const provinceElement = document.getElementById(item.mapId);
+                if (provinceElement) {
+                    provinceElement.classList.remove('active', 'winner');
+                }
+            });
+        }
+
+        function runRoulette() {
+            const pastItem = items[currentIndex];
+            const pastElement = document.getElementById(pastItem.mapId);
+            if (pastElement) pastElement.classList.remove('active');
+
+            currentIndex = (currentIndex + 1) % items.length;
+            const chosenItem = items[currentIndex];
+
+            rouletteText.textContent = chosenItem.name;
+
+            const currentElement = document.getElementById(chosenItem.mapId);
+            if (currentElement) currentElement.classList.add('active');
+
+            if (isStopping) {
+                speed = speed + 50; 
+            }
+
+            if (speed > 500) {
+                startBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+                
+                card.classList.add('bounce-animation');
+                
+                if (currentElement) {
+                    currentElement.classList.remove('active');
+                    currentElement.classList.add('winner');
+                }
+                
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+
+                return;
+            }
+
+            setTimeout(runRoulette, speed);
+        }
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            card.classList.remove('bounce-animation');
+            
+            clearMapClasses();
+
+            speed = 40;
+            isStopping = false;
+            runRoulette();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            isStopping = true;
+        });
+    </script>
+</body>
+</html>

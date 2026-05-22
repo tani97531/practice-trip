@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>俺たちの旅誰になるルーレット</title>
+    <!-- ネット上から紙吹雪のライブラリを読み込みます -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* 元の綺麗な黄緑ベースに、うっすら白いドットを入れてPOP感をプラス */
+        body {
+            background-color: #baf4b3fe; 
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 24px 24px;
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 上下中央寄せ（justify-content）を消し、上下にしっかり余白（padding）を作ります */
+            padding: 60px 20px; 
+            /* 画面が小さくても、中身に合わせて自動で縦スクロールできるように変更 */
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* ルーレットのカード：太い黒枠と右下の黒い影でアメコミ風に */
+        .roulette-container {
+            background-color: white;
+            padding: 40px;
+            border: 4px solid #000000; /* くっきり太枠 */
+            border-radius: 24px;
+            box-shadow: 8px 8px 0px #000000; /* POPな黒い影 */
+            text-align: center;
+            width: 320px;
+            position: relative;
+            transition: transform 0.1s;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #00c90a;
+        }
+
+        /* ★当たった時にカードを少し弾ませるアニメーション（POP用に調整） */
+        .bounce-animation {
+            animation: luckyBounce 0.5s ease-out;
+        }
+
+        @keyframes luckyBounce {
+            0% { transform: scale(1) translate(0, 0); }
+            30% { transform: scale(1.08) translate(-4px, -4px); }
+            50% { transform: scale(0.95) translate(2px, 2px); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+
+        /* 画像エリア：ここも細い黒枠をつけてイラストっぽく */
+        .image-area {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #000000;
+            border-radius: 16px;
+            background-color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .roulette-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 画像が枠いっぱいに綺麗に収まるように変更 */
+        }
+
+        /* テキストエリア：フォントをさらに力強く、色をパキッと */
+        .text-area {
+            font-size: 38px;
+            font-weight: 900;
+            color: #ef4444; /* パキッとした赤 */
+            text-shadow: 2px 2px 0px #000000; /* 文字にも軽いカゲ */
+            margin: 20px 0;
+            min-height: 54px;
+        }
+
+        /* ボタンの共通POPデザイン */
+        .btn {
+            font-size: 22px;
+            padding: 12px 40px;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+        }
+
+        /* 押した感触が出るようにホバーを微調整 */
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        #startBtn {
+            background-color: #ff5757;
+            color: white;
+        }
+
+        #stopBtn {
+            background-color: #3b82f6;
+            color: white;
+            display: none;
+        }
+
+        /* 🏠 ホームへもどるボタンのデザイン */
+        .pop-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50px;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+            margin-top: 30px; /* カードとの間に少しスキマをあける */
+        }
+
+        .pop-home-btn:hover {
+            background-color: #fde047; /* マウスを乗せると黄色くピカッと光る */
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ルーレット本体のカード -->
+    <div class="roulette-container" id="card">
+        <h1>誰やる？ルーレット</h1>
+        
+        <div class="image-area">
+            <img id="rouletteImg" src="img/nosu2.jpg" class="roulette-img" alt="ルーレット画像">
+        </div>
+
+        <div class="text-area" id="rouletteText">誰になるかな？？</div>
+
+        <button id="startBtn" class="btn">スタート</button>
+        <button id="stopBtn" class="btn">ストップ！</button>
+    </div>
+
+    <!-- ★追加：ホームに戻るボタン（カードの外側に配置してスッキリ） -->
+    <a href="tabihome.html" class="pop-home-btn">🏠 ホームへもどる</a>
+
+    <script>
+        const rouletteImg = document.getElementById('rouletteImg');
+        const rouletteText = document.getElementById('rouletteText');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const card = document.getElementById('card'); 
+
+        const items = [
+            { name: 'はると', imgUrl: 'img/haruto.jpg' },
+            { name: 'こうせい', imgUrl: 'img/kousei.jpg' },
+            { name: 'しんのすけ', imgUrl: 'img/nosu.jpg' }
+        ];
+        
+        let currentIndex = 0;
+        let speed = 50;
+        let isStopping = false;
+
+        function runRoulette() {
+            currentIndex = (currentIndex + 1) % items.length;
+            const chosenItem = items[currentIndex];
+
+            rouletteText.textContent = chosenItem.name;
+            rouletteImg.src = chosenItem.imgUrl;
+
+            if (isStopping) {
+                speed = speed + 60;
+            }
+
+            if (speed > 500) {
+                startBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+                
+                card.classList.add('bounce-animation');
+                
+                confetti({
+                    particleCount: 150, 
+                    spread: 80,         
+                    origin: { y: 0.6 }  
+                });
+
+                return;
+            }
+
+            setTimeout(runRoulette, speed);
+        }
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            card.classList.remove('bounce-animation');
+
+            speed = 100;
+            isStopping = false;
+            runRoulette();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            isStopping = true;
+        });
+    </script>
+</body>
+</html>
