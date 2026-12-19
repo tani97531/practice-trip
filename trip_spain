@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スペイン旅行ガイド</title>
+<meta name="claude:search" content="バルセロナとマドリードを回るスペイン旅行の案内ページ。観光地の説明と魅力、都市の比較、航空券の候補比較、予算の目安を、旅行会社のパンフレットのようなイラスト付きでまとめています。旅行パンフレット、観光ガイド、旅のしおり。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a2e);--ink:light-dark(#14213a,#eef2f8);--sub:light-dark(#3b4660,#c3cee0);--sea:#0b4ea2;--sea2:light-dark(#e8f0fb,#132a4a);--sun:#f6b400;--red:#d7263d;--card:light-dark(#ffffff,#13243f);--line:light-dark(#dde3ee,#24395c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:700;line-height:1.3;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+p{margin:.4em 0;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff}
+nav .in{display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;flex:none}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.18);outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav class="scroll"><div class="in">
+<a href="#plan">旅のかたち</a><a href="#bcn">バルセロナ</a><a href="#mad">マドリード</a><a href="#tol">トレド</a><a href="#cities">都市くらべ</a><a href="#flights">航空券くらべ</a><a href="#budget">予算</a>
+</div></nav>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding-block:clamp(28px,4vw,56px) 0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:end}
+.hero h1{font-size:clamp(32px,4.4vw,46px)}
+.hero h1 small{display:block;font-size:.45em;color:var(--sun);margin-bottom:10px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.hero p{color:#dce8fa;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:15px;font-weight:700}
+.hero .art{align-self:end}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 8px}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:8px;background:#fff;color:#0b4ea2;font-weight:700;font-size:16px;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{background:#e8f0fb;outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" style="padding-bottom:0">
+<div class="in">
+<div style="padding-bottom:clamp(20px,4vw,48px)">
+<h1><small>冬のスペイン</small>バルセロナ×<br>マドリードの旅</h1>
+<p>ガウディの建築と地中海、世界屈指の美術館と夜まで続くバル。2月のスペインは日中も過ごしやすく、観光客が少ない穴場の季節です。</p>
+<div class="chips"><span>2027年2月18日〜25日（仮）</span><span>現地5泊</span><span>3人旅</span><span>高速鉄道で移動</span></div>
+<div class="jump"><a href="#bcn">観光地を見る</a><a href="#flights">航空券を比べる</a><a href="#budget">予算を見る</a></div>
+</div>
+<div class="art">
+<svg viewBox="0 0 640 380" role="img" aria-label="バルセロナの街と海、サグラダ・ファミリアのイラスト">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset="1" stop-color="#ff8f4f"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fd1"/><stop offset="1" stop-color="#0b4ea2"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4d9a8"/><stop offset="1" stop-color="#d9a868"/></linearGradient>
+</defs>
+<rect width="640" height="380" rx="28" fill="url(#sky)"/>
+<circle cx="500" cy="110" r="54" fill="#fff3c4"/>
+<path d="M0 230 Q120 200 240 222 T480 214 T640 220 V380 H0Z" fill="#f2a65e" opacity=".55"/>
+<g fill="url(#st)">
+<path d="M250 260 L262 70 L274 260Z"/><path d="M282 260 L296 40 L310 260Z"/><path d="M318 260 L332 52 L346 260Z"/><path d="M354 260 L366 84 L378 260Z"/>
+<rect x="236" y="190" width="156" height="80" rx="6"/>
+</g>
+<g fill="#b9844a"><circle cx="262" cy="96" r="5"/><circle cx="296" cy="66" r="6"/><circle cx="332" cy="78" r="6"/><circle cx="366" cy="108" r="5"/>
+<path d="M286 210 q28 -30 56 0 v60 h-56z" opacity=".6"/></g>
+<g fill="#e7b778"><rect x="60" y="214" width="70" height="56" rx="4"/><rect x="140" y="200" width="60" height="70" rx="4"/><rect x="410" y="206" width="66" height="64" rx="4"/><rect x="486" y="220" width="90" height="50" rx="4"/></g>
+<g fill="#c98d4f"><rect x="72" y="226" width="10" height="14"/><rect x="96" y="226" width="10" height="14"/><rect x="152" y="214" width="10" height="14"/><rect x="176" y="214" width="10" height="14"/><rect x="424" y="220" width="10" height="14"/><rect x="448" y="220" width="10" height="14"/><rect x="500" y="232" width="10" height="14"/><rect x="530" y="232" width="10" height="14"/></g>
+<path d="M0 268 H640 V352 Q640 380 612 380 H28 Q0 380 0 352Z" fill="url(#sea)"/>
+<path d="M40 300 q20 -8 40 0 M180 322 q20 -8 40 0 M420 306 q20 -8 40 0 M540 334 q20 -8 40 0" stroke="#8fc0ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(470 286)"><path d="M0 30 H70 L58 44 H10Z" fill="#fff"/><path d="M34 30 V-14 L62 26Z" fill="#fff"/><path d="M32 30 V-4 L8 26Z" fill="#ffe08a"/></g>
+<path d="M90 120 q10 -8 20 0 q10 -8 20 0" stroke="#7a4a2a" stroke-width="3" fill="none"/>
+</svg>
+</div>
+</div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.step{background:var(--sea2);border-radius:10px;padding:16px;position:relative}
+.step b{display:block;font-size:18px}
+.step span{color:var(--sub);font-size:14px}
+.step.city{background:var(--sea);color:#fff}.step.city span{color:#dce8fa}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="plan" class="band"><div class="in">
+<h2>旅のかたち</h2>
+<p>地中海の都バルセロナから入り、高速鉄道で首都マドリードへ。移動は鉄道1〜2回だけの、無理のないルートです。</p>
+<div class="steps">
+<div class="step"><b>成田出発</b><span>香港またはアブダビで乗り継ぎ</span></div>
+<div class="step city"><b>バルセロナ 3泊</b><span>ガウディ建築・海・バル</span></div>
+<div class="step"><b>高速鉄道 約2.5〜3時間</b><span>片道1人 約€20〜60</span></div>
+<div class="step city"><b>マドリード 2泊</b><span>美術館・王宮・トレド日帰りも</span></div>
+<div class="step"><b>成田到着</b><span>マドリードから乗り継ぎ便</span></div>
+</div>
+</div></section>
+
+<style>
+.city-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:center}
+.city-h .lead{font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{background:var(--sea2);color:var(--ink);border-radius:6px;padding:3px 10px;font-weight:500;font-size:14px}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.spot svg{border-bottom:1px solid var(--line)}
+.spot div{padding:14px 16px 18px}
+.spot h3{font-size:19px;margin-bottom:6px}
+.spot p{font-size:16px;color:var(--sub);margin:0}
+.spot em{display:inline-block;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.food{margin-top:24px;background:var(--sea2);border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.food b{margin-right:6px}
+.food span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;font-size:15px}
+#bcn h2,#mad h2{padding-left:14px;border-left:6px solid var(--sea)}
+@media(max-width:760px){.city-h{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bcn" class="band"><div class="in">
+<div class="city-h">
+<div>
+<h2>バルセロナ</h2>
+<p class="lead">ガウディの建築と地中海が一度に楽しめる、観光の全部入りの街。2月でも日中は14℃前後で、旧市街の路地歩きと海辺の散歩が気持ちいい季節です。</p>
+<div class="tags" style="color:#c0392b"><span>建築・アート</span><span>海</span><span>グルメ</span><span>3泊</span></div>
+</div>
+<svg viewBox="0 0 400 240" role="img" aria-label="地中海とバルセロナの街並み">
+<rect width="400" height="240" rx="24" fill="#2b7bd6"/><rect width="400" height="130" rx="24" fill="#ffd36b"/><rect y="100" width="400" height="30" fill="#ffd36b"/>
+<circle cx="320" cy="70" r="32" fill="#fff4c9"/>
+<g fill="#e9b97a"><rect x="30" y="80" width="50" height="60"/><rect x="88" y="66" width="44" height="74"/><rect x="250" y="84" width="60" height="56"/><rect x="316" y="96" width="60" height="44"/></g>
+<g fill="#f3d9a6"><path d="M150 140 L160 30 L170 140Z"/><path d="M176 140 L188 14 L200 140Z"/><path d="M206 140 L218 22 L230 140Z"/><rect x="144" y="100" width="94" height="40"/></g>
+<rect y="130" width="400" height="110" rx="24" fill="#1a63bf"/><rect y="130" width="400" height="30" fill="#1a63bf"/>
+<path d="M30 180 q16 -7 32 0 M140 200 q16 -7 32 0 M280 176 q16 -7 32 0" stroke="#9fcbff" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+
+<div class="spots">
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#ffe3a3"/><g fill="#d9a868"><path d="M96 150 L110 30 L124 150Z"/><path d="M128 150 L144 12 L160 150Z"/><path d="M164 150 L180 20 L196 150Z"/><path d="M198 150 L210 44 L222 150Z"/></g><rect x="86" y="110" width="146" height="40" fill="#e8bd7d"/><g fill="#d7263d"><circle cx="144" cy="40" r="5"/><circle cx="180" cy="48" r="5"/></g><g fill="#0b4ea2" opacity=".7"><circle cx="150" cy="126" r="8"/><circle cx="174" cy="126" r="8"/></g></svg>
+<div><h3>サグラダ・ファミリア</h3><p>ガウディが設計し、今も建設が続く教会。森のような柱と、色とりどりのステンドグラスの光に包まれる内部は圧巻です。</p><em>時間指定の予約制・午前の光がきれい</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#bfe3ff"/><circle cx="240" cy="36" r="18" fill="#fff4c9"/><path d="M0 110 Q150 70 300 110 V150 H0Z" fill="#7cc36b"/><path d="M30 120 Q150 92 270 120 L270 134 Q150 106 30 134Z" fill="#fff"/><g fill="#d7263d"><rect x="60" y="114" width="12" height="10"/></g><g fill="#f6b400"><rect x="96" y="108" width="12" height="10"/><rect x="190" y="108" width="12" height="10"/></g><g fill="#0b4ea2"><rect x="140" y="104" width="12" height="10"/><rect x="228" y="114" width="12" height="10"/></g><path d="M200 70 l12 -20 l12 20z M206 70 h12 v26 h-12z" fill="#f2c27a"/></svg>
+<div><h3>グエル公園</h3><p>カラフルなタイルのベンチやお菓子の家のような建物が並ぶ公園。高台から街と海を見下ろせます。</p><em>予約制</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#dff0ff"/><path d="M70 150 V50 Q100 26 130 50 Q160 26 190 50 Q220 26 230 50 V150Z" fill="#9fd0c8"/><g fill="#5fa8d3"><path d="M90 70 q10 -12 20 0 v14 h-20z"/><path d="M140 70 q10 -12 20 0 v14 h-20z"/><path d="M190 70 q10 -12 20 0 v14 h-20z"/><path d="M90 104 q10 -12 20 0 v14 h-20z"/><path d="M140 104 q10 -12 20 0 v14 h-20z"/><path d="M190 104 q10 -12 20 0 v14 h-20z"/></g><path d="M70 50 Q150 0 230 50" stroke="#d7263d" stroke-width="8" fill="none"/></svg>
+<div><h3>カサ・バトリョとカサ・ミラ</h3><p>グラシア通りに並ぶガウディの邸宅。波打つ外壁や骨のようなバルコニーは、外から眺めるだけでも楽しめます。</p><em>外観だけなら無料</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#e8d2b0"/><path d="M110 150 L130 30 H170 L190 150Z" fill="#f6e4c4"/><g fill="#b88a5a"><rect x="20" y="20" width="90" height="130"/><rect x="190" y="20" width="90" height="130"/></g><g fill="#7a5532"><rect x="40" y="40" width="16" height="22"/><rect x="72" y="40" width="16" height="22"/><rect x="212" y="40" width="16" height="22"/><rect x="244" y="40" width="16" height="22"/></g><path d="M40 80 h50 M212 80 h50" stroke="#d7263d" stroke-width="6"/><circle cx="150" cy="16" r="8" fill="#fff4c9"/></svg>
+<div><h3>ゴシック地区・ボルン地区</h3><p>石畳の細い路地が続く旧市街。大聖堂や小さな広場、おしゃれなバルや雑貨店が集まり、歩くほど発見があります。</p><em>人混みではスリに注意</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff1d6"/><path d="M20 60 H280 L260 30 H40Z" fill="#d7263d"/><path d="M20 60 H280 V70 H20Z" fill="#f6b400"/><g><rect x="30" y="90" width="70" height="40" fill="#c98d4f"/><rect x="115" y="90" width="70" height="40" fill="#c98d4f"/><rect x="200" y="90" width="70" height="40" fill="#c98d4f"/></g><g fill="#d7263d"><circle cx="44" cy="86" r="8"/><circle cx="62" cy="86" r="8"/><circle cx="80" cy="86" r="8"/></g><g fill="#f6b400"><circle cx="130" cy="86" r="8"/><circle cx="150" cy="86" r="8"/><circle cx="170" cy="86" r="8"/></g><g fill="#7cc36b"><circle cx="214" cy="86" r="8"/><circle cx="234" cy="86" r="8"/><circle cx="254" cy="86" r="8"/></g></svg>
+<div><h3>ボケリア市場</h3><p>生ハムやフルーツ、魚介が山のように並ぶ市場。フレッシュジュースや串料理で食べ歩きが楽しめます。</p><em>日曜は休み</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#bfe3ff"/><circle cx="60" cy="40" r="20" fill="#fff4c9"/><rect y="70" width="300" height="40" fill="#2b7bd6"/><path d="M0 110 H300 V150 H0Z" fill="#f4d9a8"/><path d="M40 90 q14 -6 28 0 M170 84 q14 -6 28 0" stroke="#9fcbff" stroke-width="4" fill="none"/><g transform="translate(200 104)"><path d="M0 0 a24 24 0 0 1 48 0z" fill="#d7263d"/><rect x="22" y="0" width="4" height="30" fill="#7a5532"/></g></svg>
+<div><h3>バルセロネータ海岸</h3><p>街の中心から歩いて行ける海辺。海沿いのレストランで本場のパエリアを食べるのが定番です。</p><em>冬は散歩とランチに</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#ff9e5e"/><circle cx="230" cy="60" r="26" fill="#ffe08a"/><path d="M0 120 Q90 50 180 110 T300 100 V150 H0Z" fill="#7cc36b"/><path d="M0 150 H300 V130 Q150 120 0 136Z" fill="#e9b97a"/><path d="M40 40 L260 100" stroke="#14213a" stroke-width="2"/><rect x="134" y="66" width="22" height="16" rx="3" fill="#d7263d"/></svg>
+<div><h3>モンジュイックの丘</h3><p>街と港を一望できる丘。夕方に登って、オレンジ色に染まるバルセロナを眺めるのがおすすめです。</p><em>ロープウェイもあり</em></div>
+</article>
+</div>
+<div class="food"><b>食べたいもの</b><span>パエリア</span><span>タパス</span><span>パン・コン・トマテ</span><span>クレマ・カタラーナ</span></div>
+</div></section>
+
+<style>
+#mad{background:var(--sea2)}
+#mad h2{border-left-color:var(--red)}
+</style>
+<section id="mad" class="band"><div class="in">
+<div class="city-h">
+<div>
+<h2>マドリード</h2>
+<p class="lead">スペインの首都で、世界的な名画の宝庫。中心部は歩いて回れる大きさで、夜遅くまでにぎわうバル巡りもこの街の楽しみです。</p>
+<div class="tags" style="color:#ffd36b"><span>美術館</span><span>王宮</span><span>夜のバル</span><span>2泊</span></div>
+</div>
+<svg viewBox="0 0 400 240" role="img" aria-label="マドリードの王宮のイラスト">
+<rect width="400" height="240" rx="24" fill="#f6b400"/><circle cx="80" cy="60" r="30" fill="#fff4c9"/>
+<rect x="60" y="100" width="280" height="110" fill="#fbe9d0"/><rect x="40" y="90" width="320" height="16" fill="#e6c9a0"/>
+<path d="M170 90 L200 50 L230 90Z" fill="#e6c9a0"/>
+<g fill="#7a1022"><rect x="80" y="124" width="18" height="30" rx="9"/><rect x="118" y="124" width="18" height="30" rx="9"/><rect x="156" y="124" width="18" height="30" rx="9"/><rect x="226" y="124" width="18" height="30" rx="9"/><rect x="264" y="124" width="18" height="30" rx="9"/><rect x="302" y="124" width="18" height="30" rx="9"/><path d="M186 210 V160 q14 -20 28 0 V210Z"/></g>
+<rect y="210" width="400" height="30" rx="0" fill="#c98d4f"/><path d="M0 210 H400 V216 Q400 240 376 240 H24 Q0 240 0 216Z" fill="#c98d4f"/>
+<rect x="196" y="30" width="8" height="22" fill="#d7263d"/><path d="M204 30 h22 l-6 6 l6 6 h-22z" fill="#d7263d"/>
+</svg>
+</div>
+<div class="spots">
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#ffe3e8"/><rect x="40" y="60" width="220" height="80" fill="#f3d6b8"/><path d="M30 60 L150 24 L270 60Z" fill="#e6c9a0"/><g fill="#fff"><rect x="60" y="70" width="14" height="70"/><rect x="96" y="70" width="14" height="70"/><rect x="132" y="70" width="14" height="70"/><rect x="168" y="70" width="14" height="70"/><rect x="204" y="70" width="14" height="70"/></g><rect x="122" y="96" width="56" height="34" fill="#7a1022"/><rect x="128" y="102" width="44" height="22" fill="#f6b400"/></svg>
+<div><h3>プラド美術館</h3><p>ベラスケスやゴヤなどの名画が集まる、世界でも指折りの美術館。名作だけに絞っても2〜3時間は楽しめます。</p><em>事前にチケットを買うと並ばない</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#eef2f8"/><rect x="40" y="30" width="220" height="100" fill="#fff" stroke="#14213a" stroke-width="3"/><g fill="#14213a"><path d="M70 110 l30 -50 l20 30 l30 -40 l40 60z"/></g><g fill="#7a8494"><rect x="196" y="50" width="40" height="30"/></g><circle cx="216" cy="65" r="10" fill="#fff"/></svg>
+<div><h3>ソフィア王妃芸術センター</h3><p>ピカソの大作「ゲルニカ」に会える現代美術館。プラド美術館から歩いてすぐです。</p><em>美術館エリアでまとめて回れる</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#bfe3ff"/><rect x="30" y="60" width="240" height="80" fill="#fbe9d0"/><rect x="20" y="52" width="260" height="12" fill="#e6c9a0"/><g fill="#7a1022"><rect x="50" y="80" width="14" height="24" rx="7"/><rect x="84" y="80" width="14" height="24" rx="7"/><rect x="118" y="80" width="14" height="24" rx="7"/><rect x="168" y="80" width="14" height="24" rx="7"/><rect x="202" y="80" width="14" height="24" rx="7"/><rect x="236" y="80" width="14" height="24" rx="7"/></g><path d="M140 140 V110 q10 -14 20 0 V140Z" fill="#7a1022"/></svg>
+<div><h3>王宮</h3><p>3,000を超える部屋を持つ壮大な宮殿。今も公式行事に使われ、豪華な広間や武器庫を見学できます。</p><em>夕方のテラスからの眺めも◎</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#ffd9b0"/><rect x="0" y="40" width="300" height="80" fill="#d97a4a"/><g fill="#a54e2c"><path d="M20 120 V80 q15 -20 30 0 V120Z"/><path d="M70 120 V80 q15 -20 30 0 V120Z"/><path d="M120 120 V80 q15 -20 30 0 V120Z"/><path d="M170 120 V80 q15 -20 30 0 V120Z"/><path d="M220 120 V80 q15 -20 30 0 V120Z"/></g><g fill="#fff"><rect x="24" y="50" width="12" height="14"/><rect x="74" y="50" width="12" height="14"/><rect x="124" y="50" width="12" height="14"/><rect x="174" y="50" width="12" height="14"/><rect x="224" y="50" width="12" height="14"/></g><rect y="120" width="300" height="30" fill="#e8c9a0"/></svg>
+<div><h3>マヨール広場・サン・ミゲル市場</h3><p>赤い建物に囲まれた歴史ある広場と、ガラス張りの市場。市場ではタパスやワインを立ち食いで楽しめます。</p><em>夜のバル巡りのスタート地点に</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#cfeec4"/><ellipse cx="150" cy="100" rx="120" ry="34" fill="#5fa8d3"/><g fill="#3e8e41"><circle cx="40" cy="50" r="22"/><circle cx="90" cy="40" r="26"/><circle cx="220" cy="44" r="24"/><circle cx="266" cy="56" r="20"/></g><path d="M120 96 h40 l-6 10 h-28z" fill="#d7263d"/><path d="M180 104 h34 l-5 9 h-24z" fill="#f6b400"/></svg>
+<div><h3>レティーロ公園</h3><p>街の真ん中にある広大な公園。池でボートに乗ったり、ガラスの宮殿を眺めたりして、のんびり過ごせます。</p><em>美術館の後の休憩に</em></div>
+</article>
+<article class="spot">
+<svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#2a3a5e"/><g fill="#f3d6b8"><rect x="20" y="40" width="60" height="110"/><rect x="90" y="20" width="50" height="130"/><rect x="160" y="30" width="60" height="120"/><rect x="230" y="50" width="50" height="100"/></g><path d="M112 20 q3 -16 6 0" fill="#f6b400"/><g fill="#f6b400"><rect x="30" y="56" width="10" height="10"/><rect x="56" y="76" width="10" height="10"/><rect x="104" y="44" width="10" height="10"/><rect x="172" y="50" width="10" height="10"/><rect x="198" y="80" width="10" height="10"/><rect x="246" y="70" width="10" height="10"/></g><rect y="136" width="300" height="14" fill="#14213a"/></svg>
+<div><h3>グラン・ビア</h3><p>マドリードいちばんの繁華街。劇場やショップが並び、夜のネオンもにぎやかです。</p><em>買い物とお土産探しに</em></div>
+</article>
+</div>
+<div class="food"><b>食べたいもの</b><span>チュロス・コン・チョコラテ</span><span>イカリングのサンドイッチ</span><span>生ハム</span><span>夜遅めのディナー</span></div>
+</div></section>
+
+<style>
+#tol .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:760px){#tol .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tol" class="band"><div class="in wrap">
+<svg viewBox="0 0 400 220" role="img" aria-label="丘の上の古都トレドのイラスト">
+<rect width="400" height="220" rx="24" fill="#ffcf8a"/><circle cx="320" cy="56" r="26" fill="#fff4c9"/>
+<path d="M0 160 Q200 70 400 160 V220 H0Z" fill="#c98d4f"/>
+<g fill="#e9b97a"><rect x="110" y="96" width="60" height="50"/><rect x="230" y="100" width="70" height="46"/><rect x="176" y="70" width="40" height="76"/></g>
+<path d="M188 70 L196 30 L204 70Z" fill="#e9b97a"/>
+<g fill="#a86b36"><rect x="120" y="106" width="10" height="12"/><rect x="146" y="106" width="10" height="12"/><rect x="244" y="110" width="10" height="12"/><rect x="272" y="110" width="10" height="12"/></g>
+<path d="M0 190 Q200 170 400 196 V220 H0Z" fill="#2b7bd6"/>
+</svg>
+<div>
+<h2>トレド（日帰りの候補）</h2>
+<p>マドリードから高速鉄道で約30分の古都。川に囲まれた丘の上に中世の街並みがそのまま残り、街全体が世界遺産です。大聖堂を見て、対岸の展望台から街を眺めるのが定番。半日〜1日あれば回れるので、マドリードに1泊足せるなら入れたい場所です。</p>
+</div>
+</div></section>
+
+<style>
+#cities{background:var(--sea2)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{margin:12px 0}
+.row b{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:14px;border-radius:7px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.vs p{margin:0;font-size:15px}
+@media(max-width:760px){.cmp,.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cities" class="band"><div class="in">
+<h2>バルセロナとマドリード、どう違う？</h2>
+<p>バルセロナは「建築と海」、マドリードは「芸術と夜の街」。性格がまったく違うので、両方回ると旅にメリハリが出ます。</p>
+<div class="cmp">
+<div>
+<h3 style="font-size:20px">2月の平均最高気温（約）</h3>
+<div class="row"><b><span>バルセロナ</span><span>約14℃</span></b><div class="bar"><i style="width:70%;background:var(--sun)"></i></div></div>
+<div class="row"><b><span>マドリード</span><span>約12℃</span></b><div class="bar"><i style="width:60%;background:var(--red)"></i></div></div>
+<p style="font-size:14px;color:var(--sub)">朝晩はどちらも一桁台まで下がります。マドリードの方が冷えるので、コートは必須です。</p>
+</div>
+<div>
+<h3 style="font-size:20px">滞在日数（仮プラン）</h3>
+<div class="row"><b><span>バルセロナ</span><span>3泊</span></b><div class="bar"><i style="width:100%;background:var(--sun)"></i></div></div>
+<div class="row"><b><span>マドリード</span><span>2泊</span></b><div class="bar"><i style="width:66%;background:var(--red)"></i></div></div>
+<p style="font-size:14px;color:var(--sub)">日程が延びたら、マドリードに1泊足してトレド日帰りを入れるのがおすすめです。</p>
+</div>
+</div>
+<div class="vs">
+<div style="background:var(--card);border-radius:20px;padding:20px"><h3 style="font-size:20px;color:#c0392b">バルセロナ向き</h3><p>建築や街並みの写真を撮りたい／海を見たい／シーフードが好き</p></div>
+<div style="background:var(--card);border-radius:20px;padding:20px"><h3 style="font-size:20px;color:var(--red)">マドリード向き</h3><p>美術館をじっくり見たい／夜遅くまでバルで飲みたい／古都トレドにも行きたい</p></div>
+</div>
+</div></section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.f h3{font-size:20px}
+.f .price{font-weight:700;font-size:28px;color:var(--sea)}
+:root[data-theme=dark] .f .price{color:#7fb3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .f .price{color:#7fb3ff}}
+.f .meta{font-size:14px;color:var(--sub)}
+.f ul{margin:4px 0 0;padding-left:1.2em;font-size:16px}
+.f li{margin:3px 0}
+.good::marker{color:#1a8a4a}.bad::marker{color:var(--red)}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--sun);color:#1b1300}
+.badge.warn{background:var(--red);color:#fff}
+</style>
+<section id="flights" class="band"><div class="in">
+<h2>航空券くらべ</h2>
+<p>安さをとるか、中東を経由しない安心をとるか。行きの所要時間と、到着する時間帯も大きな違いです。料金は比較サイトでの1人あたりの表示（2026年12月20日時点）です。</p>
+<div class="fl" id="fl"></div>
+<p style="font-size:14px;color:var(--sub);margin-top:16px">エティハド航空はアブダビ（UAE）で乗り継ぎます。2026年は中東情勢で湾岸の空港が一時閉鎖され、外務省は現在もUAEを危険レベル2「不要不急の渡航は止めてください」としています。</p>
+</div></section>
+
+<style>
+#budget{background:var(--bg)}
+.bud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.b{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--sea);border-radius:12px;padding:20px}
+.b h3{font-size:20px}
+.b .big{font-weight:700;font-size:clamp(26px,3vw,32px);color:var(--sea);margin:8px 0}
+.b p{font-size:15px;color:var(--sub);margin:0}
+.parts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.parts span{background:var(--sea2);color:var(--ink);border-radius:6px;padding:8px 16px;font-weight:700;font-size:15px}
+@media(max-width:760px){.bud{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="budget" class="band"><div class="in">
+<h2>1人あたりの予算の目安</h2>
+<p>「航空券＋宿5泊」で、おおよそ18〜24万円。宿のランクと航空券の選び方で変わります。</p>
+<div class="parts"><span>宿5泊　安め 約4万円／普通 約7万円</span></div>
+<div class="bud">
+<div class="b"><h3>エティハドA</h3><div class="big">約18〜21万円</div><p>航空券 約14万円。一番安いが行きが長い</p></div>
+<div class="b"><h3>エティハドB</h3><div class="big">約20〜23万円</div><p>航空券 約16万円。朝にバルセロナ着</p></div>
+<div class="b"><h3>キャセイ</h3><div class="big">約21〜24万円</div><p>航空券 約17万円。中東を通らない</p></div>
+</div>
+<p style="font-size:14px;color:var(--sub);margin-top:18px">航空券と宿5泊（3人で割った場合）の合計です。宿は1ユーロ＝約170円で計算したおおよその目安です。</p>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in" style="font-size:14px;color:var(--sub)">
+<p>イラストはイメージです。気温・料金はおおよその目安で、日程は前後する可能性があります。作成：2026年12月20日</p>
+</div></footer>
+
+<script>
+{
+const F=[
+{n:"キャセイパシフィック",via:"香港乗り継ぎ",p:170877,out:23.75,go:"成田 16:50 → マドリード 翌8:35",back:"マドリード 11:20 → 成田 翌20:20",tag:"中東を通らない",good:["中東を経由しないので安心","朝に着き、初日から動ける"],bad:["4案で一番高い","マドリード着なので初日に鉄道でバルセロナへ（約3時間）","帰りが25時間かかる便の可能性。便名を要確認"]},
+{n:"エティハドA",via:"アブダビ乗り継ぎ",p:136440,out:33.08,go:"成田 17:20 → バルセロナ 翌々日18:25",back:"マドリード 9:45 → 成田 翌11:40",tag:"いちばん安い",warn:true,good:["一番安い（3人で約10万円お得）","バルセロナ着・マドリード発で移動にムダがない"],bad:["行き33時間、アブダビで深夜〜昼の13時間半待ち","夕方着で実質1日減る","中東情勢のリスク"]},
+{n:"エティハドB",via:"アブダビ乗り継ぎ",p:158790,out:21.58,go:"成田 17:20 → バルセロナ 翌6:55",back:"マドリード 9:45 → 成田 翌11:40",tag:"行きが最短",warn:true,good:["行きが一番短い（21時間35分）","早朝にバルセロナ着で丸一日使える"],bad:["中東情勢のリスク","行きの一部をアビアンカ航空が運航","早朝着で宿にすぐ入れない"]},
+{n:"イベリア航空",via:"直行便",p:null,out:16,go:"成田 → マドリード（約16時間）",back:"マドリード → 成田（約14時間）",tag:"乗り継ぎなし",good:["直行便で一番楽"],bad:["週3往復で日程を合わせにくい","料金は要確認","マドリード往復なので鉄道でバルセロナを往復"]}
+];
+const maxOut=35;
+document.getElementById("fl").innerHTML=F.map(f=>`<article class="f">
+<span class="badge${f.warn?" warn":""}">${f.tag}</span>
+<h3>${f.n}</h3><div class="meta">${f.via}</div>
+<div class="price">${f.p?"¥"+f.p.toLocaleString("ja-JP"):"要確認"}<span style="font-size:14px;font-family:inherit;color:var(--sub)"> ／1人</span></div>
+<div class="row"><b><span>行きの所要時間</span><span>約${Math.floor(f.out)}時間${Math.round((f.out%1)*60)?Math.round((f.out%1)*60)+"分":""}</span></b><div class="bar"><i style="width:${f.out/maxOut*100}%;background:${f.warn?"var(--red)":"var(--sea)"}"></i></div></div>
+<div class="meta">行き：${f.go}<br>帰り：${f.back}</div>
+<ul>${f.good.map(g=>`<li class="good">${g}</li>`).join("")}${f.bad.map(g=>`<li class="bad">${g}</li>`).join("")}</ul>
+</article>`).join("");
+}
+</script>
+</body>
+</html>
